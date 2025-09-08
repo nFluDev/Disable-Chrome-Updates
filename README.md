@@ -1,67 +1,48 @@
-Tabii ✅ Sana GitHub reposuna koyabileceğin bir **README.md** hazırladım. Bu dosya hem nasıl çalıştırılacağını gösteriyor hem de script’in ne işe yaradığını açıklıyor.
+# 🛑 Google Yazılım Güncellemelerini macOS'ta Devre Dışı Bırakın
 
-📄 `README.md`
+Bu basit shell script'i, **macOS'ta Google Yazılım Güncellemesi'ni kalıcı olarak devre dışı bırakır**. Script, `GoogleSoftwareUpdate` klasörlerinin içeriğini siler ve izinlerini kilitler, böylece Google uygulamaları bu güncelleme servisini yeniden kuramaz veya güncelleyemez.
 
-````markdown
-# 🛑 Disable Google Software Update on macOS
+-----
 
-This repository provides a simple shell script to **disable Google Software Update** on macOS.  
-The script removes the contents of the `GoogleSoftwareUpdate` folders and locks their permissions so that Google apps can’t reinstall or update the updater service.
+## 🔧 Script Ne Yapar?
 
----
+  * Hem sistem (`/Library`) hem de kullanıcı (`~/Library`) dizinlerindeki `GoogleSoftwareUpdate` klasörlerinin içindeki tüm dosyaları ve klasörleri siler.
+  * Bu klasörlerin sahipliğini **`nobody:nogroup`** olarak değiştirir.
+  * Hiçbir kullanıcı veya sürecin bu klasörlere erişememesi, okuyamaması veya yazamaması için tüm izinleri (`000`) kaldırır.
+  * Aynı kısıtlamaları, her iki dizindeki üst klasör olan `Google` klasörlerine de uygular.
 
-## 🔧 What it does
-- Deletes all contents inside:
-  - `/Library/Google/GoogleSoftwareUpdate/`
-  - `~/Library/Google/GoogleSoftwareUpdate/`
-- Changes the ownership of these folders to `nobody:nogroup`
-- Removes all permissions (`000`) so no user or process can read/write/execute inside them
-- Applies the same restrictions to the parent `Google` folders in both `/Library` and `~/Library`
+Bu işlem, Chrome, Google Drive gibi Google uygulamalarının arka planda otomatik güncelleyiciyi çalıştırmasını etkili bir şekilde engeller.
 
-Effectively, this prevents Google applications (like Chrome, Google Drive, etc.) from running their auto-updater in the background.
+-----
 
----
+## ▶️ Nasıl Çalıştırılır (macOS)
 
-## ▶️ How to run (macOS)
-
-You don’t need to clone the repository or set file permissions manually.  
-Just run this command in **Terminal**:
-
-```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/USER/REPO/BRANCH/disable_google_update.sh)"
-````
-
-Or
-
-```bash
-sh -c "$(wget -qO- https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
-````
-Replace:
-
-* `USER` → your GitHub username
-* `REPO` → the repository name
-* `BRANCH` → usually `main` or `master`
-
-Example:
+Ekstra dosya indirmeye veya klonlamaya gerek yok. Sadece **Terminal**'i açın ve aşağıdaki komutlardan birini çalıştırın:
 
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
 ```
 
----
+Veya
 
-## ⚠️ Notes
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
+```
 
-* The script requires `sudo` for system-wide changes in `/Library`. You will be prompted for your password.
-* If you ever want to re-enable Google updates, you’ll need to restore folder ownership and permissions manually (e.g., `sudo chown root:wheel /Library/Google && sudo chmod 755 /Library/Google`).
-* Review the script before running to ensure you’re comfortable with what it does.
-* Tested on **macOS Catalina and newer**.
+-----
 
----
+## ⚠️ Önemli Notlar
 
-## ✅ Example output
+  * Script, sistem genelindeki değişiklikler için `sudo` yetkisi gerektirir. Sizden parolanız istenecek.
+  * Eğer Google güncellemelerini tekrar etkinleştirmek isterseniz, klasör sahipliğini ve izinlerini elle geri yüklemeniz gerekir (örneğin: `sudo chown root:wheel /Library/Google && sudo chmod 755 /Library/Google`).
+  * Script'i çalıştırmadan önce içeriğini gözden geçirmeniz tavsiye edilir.
+  * **macOS Catalina ve üzeri sürümlerde test edilmiştir.**
 
-When run successfully, you should see messages like:
+-----
+
+## ✅ Örnek Çıktı
+
+Script başarıyla tamamlandığında, aşağıdaki gibi bir çıktı görmelisiniz:
 
 ```
 🔹 Cleaning /Library/Google/GoogleSoftwareUpdate...
