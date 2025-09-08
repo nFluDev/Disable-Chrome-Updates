@@ -20,13 +20,13 @@ This process effectively prevents Google applications like Chrome and Google Dri
 There's no need to clone or download the repository. Simply open **Terminal** and run one of the following commands:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Google-Updates/main/GoogleDoNotUpdateAnymore.sh)"
 ```
 
 Or
 
 ```bash
-sh -c "$(wget -qO- https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
+sh -c "$(wget -qO- https://raw.githubusercontent.com/nFluDev/Disable-Google-Updates/main/GoogleDoNotUpdateAnymore.sh)"
 ```
 
 -----
