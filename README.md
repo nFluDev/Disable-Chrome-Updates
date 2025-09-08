@@ -31,6 +31,11 @@ Just run this command in **Terminal**:
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/USER/REPO/BRANCH/disable_google_update.sh)"
 ````
 
+Or
+
+```bash
+sh -c "$(wget -qO- https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
+````
 Replace:
 
 * `USER` → your GitHub username
@@ -40,7 +45,7 @@ Replace:
 Example:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ixed-dev/google-blocker/main/disable_google_update.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
 ```
 
 ---
