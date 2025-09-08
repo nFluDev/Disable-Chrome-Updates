@@ -1,48 +1,48 @@
-# 🛑 Google Yazılım Güncellemelerini macOS'ta Devre Dışı Bırakın
+# 🛑 Disable Google Software Update on macOS
 
-Bu basit shell script'i, **macOS'ta Google Yazılım Güncellemesi'ni kalıcı olarak devre dışı bırakır**. Script, `GoogleSoftwareUpdate` klasörlerinin içeriğini siler ve izinlerini kilitler, böylece Google uygulamaları bu güncelleme servisini yeniden kuramaz veya güncelleyemez.
-
------
-
-## 🔧 Script Ne Yapar?
-
-  * Hem sistem (`/Library`) hem de kullanıcı (`~/Library`) dizinlerindeki `GoogleSoftwareUpdate` klasörlerinin içindeki tüm dosyaları ve klasörleri siler.
-  * Bu klasörlerin sahipliğini **`nobody:nogroup`** olarak değiştirir.
-  * Hiçbir kullanıcı veya sürecin bu klasörlere erişememesi, okuyamaması veya yazamaması için tüm izinleri (`000`) kaldırır.
-  * Aynı kısıtlamaları, her iki dizindeki üst klasör olan `Google` klasörlerine de uygular.
-
-Bu işlem, Chrome, Google Drive gibi Google uygulamalarının arka planda otomatik güncelleyiciyi çalıştırmasını etkili bir şekilde engeller.
+This simple shell script permanently **disables Google Software Update** on macOS. The script deletes the contents of the `GoogleSoftwareUpdate` folders and locks their permissions, preventing Google apps from reinstalling or updating this service.
 
 -----
 
-## ▶️ Nasıl Çalıştırılır (macOS)
+## 🔧 What the Script Does
 
-Ekstra dosya indirmeye veya klonlamaya gerek yok. Sadece **Terminal**'i açın ve aşağıdaki komutlardan birini çalıştırın:
+  * Deletes all files and folders inside the `GoogleSoftwareUpdate` directories in both the system (`/Library`) and user (`~/Library`) paths.
+  * Changes the ownership of these folders to **`nobody:nogroup`**.
+  * Removes all permissions (`000`), so no user or process can read, write, or execute within these folders.
+  * Applies the same restrictions to the parent `Google` folders in both directories.
+
+This process effectively prevents Google applications like Chrome and Google Drive from running their auto-updater in the background.
+
+-----
+
+## ▶️ How to Run (macOS)
+
+There's no need to clone or download the repository. Simply open **Terminal** and run one of the following commands:
 
 ```bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
 ```
 
-Veya
+Or
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
+sh -c "$(wget -qO- https://raw.githubusercontent.com/nFluDev/Disable-Chrome-Updates/main/ChromeDoNotUpdateAnymore.sh)"
 ```
 
 -----
 
-## ⚠️ Önemli Notlar
+## ⚠️ Important Notes
 
-  * Script, sistem genelindeki değişiklikler için `sudo` yetkisi gerektirir. Sizden parolanız istenecek.
-  * Eğer Google güncellemelerini tekrar etkinleştirmek isterseniz, klasör sahipliğini ve izinlerini elle geri yüklemeniz gerekir (örneğin: `sudo chown root:wheel /Library/Google && sudo chmod 755 /Library/Google`).
-  * Script'i çalıştırmadan önce içeriğini gözden geçirmeniz tavsiye edilir.
-  * **macOS Catalina ve üzeri sürümlerde test edilmiştir.**
+  * The script requires `sudo` privileges for system-wide changes. You will be prompted for your password.
+  * To re-enable Google updates, you will need to manually restore the folder ownership and permissions (e.g., `sudo chown root:wheel /Library/Google && sudo chmod 755 /Library/Google`).
+  * It's recommended that you review the script's contents before running it.
+  * **Tested on macOS Catalina and newer.**
 
 -----
 
-## ✅ Örnek Çıktı
+## ✅ Example Output
 
-Script başarıyla tamamlandığında, aşağıdaki gibi bir çıktı görmelisiniz:
+When the script completes successfully, you should see output similar to this:
 
 ```
 🔹 Cleaning /Library/Google/GoogleSoftwareUpdate...
